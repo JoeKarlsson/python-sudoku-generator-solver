@@ -19,7 +19,7 @@ setup(
     description="A comprehensive Sudoku puzzle generator and solver with multiple difficulty levels",
     long_description=long_description,
     long_description_content_type="text/markdown",
-    url="https://github.com/joecarlson/python-sudoku-generator-solver",
+    url="https://github.com/JoeKarlsson/python-sudoku-generator-solver",
     packages=find_packages(),
     classifiers=[
         "Development Status :: 5 - Production/Stable",
@@ -53,8 +53,8 @@ setup(
     },
     keywords="sudoku puzzle generator solver game logic",
     project_urls={
-        "Bug Reports": "https://github.com/joecarlson/python-sudoku-generator-solver/issues",
-        "Source": "https://github.com/joecarlson/python-sudoku-generator-solver",
-        "Documentation": "https://github.com/joecarlson/python-sudoku-generator-solver#readme",
+        "Bug Reports": "https://github.com/JoeKarlsson/python-sudoku-generator-solver/issues",
+        "Source": "https://github.com/JoeKarlsson/python-sudoku-generator-solver",
+        "Documentation": "https://github.com/JoeKarlsson/python-sudoku-generator-solver#readme",
     },
 )

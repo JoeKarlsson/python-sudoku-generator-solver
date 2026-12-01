@@ -3,7 +3,7 @@
 [![Python Version](https://img.shields.io/badge/python-3.8%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen.svg)](https://github.com/joecarlson/python-sudoku-generator-solver)
+[![Tests](https://img.shields.io/badge/tests-27%20passing-brightgreen.svg)](https://github.com/JoeKarlsson/python-sudoku-generator-solver)
 
 ![A Sudoku board drawn in chalk solving itself: the solver fills the blank cells in pink, a few at a time, as the count climbs from 30 to 81 and the board reads Solved](images/sudoku-solving.webp)
 
@@ -28,7 +28,7 @@ A comprehensive, modern Python implementation of a Sudoku puzzle generator and s
 
 ```bash
 # Clone the repository
-git clone https://github.com/joecarlson/python-sudoku-generator-solver.git
+git clone https://github.com/JoeKarlsson/python-sudoku-generator-solver.git
 cd python-sudoku-generator-solver
 
 # Create a virtual environment (recommended)
@@ -46,7 +46,7 @@ pip install -e .
 
 ```bash
 # Clone the repository
-git clone https://github.com/joecarlson/python-sudoku-generator-solver.git
+git clone https://github.com/JoeKarlsson/python-sudoku-generator-solver.git
 cd python-sudoku-generator-solver
 
 # Install only pytest for testing
@@ -376,7 +376,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 - **Author**: Joe Carlson
 - **Website**: [www.callmejoe.net](https://www.callmejoe.net)
-- **GitHub**: [@joecarlson](https://github.com/joecarlson)
+- **GitHub**: [@JoeKarlsson](https://github.com/JoeKarlsson)
 
 ## 🎯 Roadmap
 
