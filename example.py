@@ -28,7 +28,6 @@ def main():
             f"Generated as: {actual_difficulty} (required {guesses} guesses)")
         generator.print_sudoku(puzzle)
 
-        # Solve the puzzle
         solution, solve_guesses, solve_difficulty = generator.solve_sudoku(
             puzzle)
         if solution:
@@ -42,7 +41,6 @@ def main():
     print("\n2. Creating and solving a custom puzzle:")
     print("-" * 40)
 
-    # Create an empty puzzle
     custom_puzzle = generator.create_empty_sudoku()
 
     # Set some initial values (this creates a solvable puzzle)
@@ -64,7 +62,6 @@ def main():
     print("Custom puzzle:")
     generator.print_sudoku(custom_puzzle)
 
-    # Solve the custom puzzle
     solution, guesses, difficulty = generator.solve_sudoku(custom_puzzle)
     if solution:
         print(
@@ -77,12 +74,10 @@ def main():
     print("\n3. Validating puzzles:")
     print("-" * 25)
 
-    # Generate a valid puzzle
     valid_puzzle = generator.generate_perfect_sudoku()
     is_valid = generator.is_valid_sudoku(valid_puzzle)
     print(f"Generated puzzle is valid: {is_valid}")
 
-    # Create an invalid puzzle
     invalid_puzzle = generator.create_empty_sudoku()
     invalid_puzzle[0].set_answer(5)  # Row 1, Col 1
     invalid_puzzle[1].set_answer(5)  # Row 1, Col 2 (same row, same value)

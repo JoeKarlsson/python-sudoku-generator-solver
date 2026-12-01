@@ -120,7 +120,6 @@ class SudokuGenerator:
         """
         cells = []
         for row in range(1, 10):
-            # Calculate base box number for this row
             if row in [7, 8, 9]:
                 base_box = 7
             elif row in [4, 5, 6]:
@@ -129,7 +128,6 @@ class SudokuGenerator:
                 base_box = 1
 
             for col in range(1, 10):
-                # Calculate box number for this column
                 if col in [7, 8, 9]:
                     box = base_box + 2
                 elif col in [4, 5, 6]:
@@ -150,7 +148,6 @@ class SudokuGenerator:
         Args:
             sudoku: List of 81 Cell objects representing the Sudoku puzzle.
         """
-        # Convert cells to a 9x9 grid
         grid = [[0 for _ in range(9)] for _ in range(9)]
 
         for i, cell in enumerate(sudoku):
@@ -158,12 +155,10 @@ class SudokuGenerator:
             col = i % 9
             grid[row][col] = cell.get_answer()
 
-        # Print the grid with proper formatting
         for i, row in enumerate(grid):
             if i % 3 == 0 and i != 0:
                 print("")
 
-            # Print each group of 3 numbers
             for j in range(0, 9, 3):
                 group = row[j:j+3]
                 print(" ".join(str(num) if num !=
@@ -182,13 +177,11 @@ class SudokuGenerator:
         sudoku = SudokuGenerator.create_empty_sudoku()
 
         while cells:
-            # Find cells with the minimum number of possible values
             min_possibilities = min(
                 sudoku[i].get_possible_count() for i in cells)
             cells_with_min = [
                 i for i in cells if sudoku[i].get_possible_count() == min_possibilities]
 
-            # Randomly choose one of the cells with minimum possibilities
             chosen_index = random.choice(cells_with_min)
             chosen_cell = sudoku[chosen_index]
             cells.remove(chosen_index)
@@ -196,14 +189,12 @@ class SudokuGenerator:
             position = chosen_cell.get_position()
 
             if not chosen_cell.is_solved():
-                # Set a random possible value
                 possible_values = chosen_cell.get_possible_answers()
                 final_value = random.choice(possible_values)
                 chosen_cell.set_answer(final_value)
             else:
                 final_value = chosen_cell.get_answer()
 
-            # Remove this value from all cells in the same row, column, or box
             for i in cells:
                 other_cell = sudoku[i]
                 other_position = other_cell.get_position()
@@ -226,14 +217,12 @@ class SudokuGenerator:
         Returns:
             True if the puzzle is valid, False otherwise.
         """
-        # Check each cell against all other cells
         for i in range(len(sudoku)):
             for j in range(len(sudoku)):
                 if i != j:
                     pos1 = sudoku[i].get_position()
                     pos2 = sudoku[j].get_position()
 
-                    # Check if cells are in the same row, column, or box
                     if (pos1.row == pos2.row or
                         pos1.col == pos2.col or
                             pos1.box == pos2.box):
@@ -241,7 +230,6 @@ class SudokuGenerator:
                         num1 = sudoku[i].get_answer()
                         num2 = sudoku[j].get_answer()
 
-                        # If both cells have the same non-zero value, it's invalid
                         if num1 != 0 and num2 != 0 and num1 == num2:
                             return False
 
@@ -267,7 +255,7 @@ class SudokuGenerator:
 
         Args:
             sudoku: List of 81 Cell objects representing the Sudoku puzzle to solve.
-            max_guesses: Maximum number of guesses allowed before giving up.
+            max_guesses: How many times to start over when random guesses lead to an invalid grid.
 
         Returns:
             Tuple of (solved_sudoku, guess_count, difficulty_level) or (None, 0, "Unsolvable")
@@ -280,19 +268,16 @@ class SudokuGenerator:
         cells = list(range(81))
         solved_cells = []
 
-        # Find cells that are already solved
         for i in cells:
             if working_sudoku[i].get_possible_count() == 1:
                 solved_cells.append(i)
 
-        # Process solved cells
         while solved_cells:
             for cell_index in solved_cells:
                 cell = working_sudoku[cell_index]
                 position = cell.get_position()
                 final_value = cell.get_answer()
 
-                # Remove this value from all cells in the same row, column, or box
                 for i in cells:
                     other_cell = working_sudoku[i]
                     other_position = other_cell.get_position()
@@ -302,7 +287,6 @@ class SudokuGenerator:
                             position.box == other_position.box):
                         other_cell.remove(final_value)
 
-                        # If this creates a new solved cell, add it to the list
                         if (other_cell.get_possible_count() == 1 and
                                 i not in solved_cells and i in cells):
                             solved_cells.append(i)
@@ -312,13 +296,11 @@ class SudokuGenerator:
 
             # If no more cells can be solved by constraint propagation, make a guess
             if cells and not solved_cells:
-                # Find cells with minimum possibilities
                 min_possibilities = min(
                     working_sudoku[i].get_possible_count() for i in cells)
                 cells_with_min = [
                     i for i in cells if working_sudoku[i].get_possible_count() == min_possibilities]
 
-                # Randomly choose a cell and a value
                 chosen_index = random.choice(cells_with_min)
                 chosen_cell = working_sudoku[chosen_index]
                 possible_values = chosen_cell.get_possible_answers()
@@ -328,9 +310,7 @@ class SudokuGenerator:
                 solved_cells.append(chosen_index)
                 guesses += 1
 
-        # Check if the puzzle is solved and valid
         if SudokuGenerator.is_valid_sudoku(working_sudoku):
-            # Determine difficulty based on number of guesses
             if guesses == 0:
                 difficulty = "Easy"
             elif guesses <= 2:
@@ -342,7 +322,7 @@ class SudokuGenerator:
 
             return working_sudoku, guesses, difficulty
         else:
-            # Try again with fewer guesses allowed
+            # A random guess led to an invalid grid: start over, with one attempt fewer left
             return SudokuGenerator.solve_sudoku(sudoku, max_guesses - 1)
 
     @staticmethod
@@ -356,25 +336,21 @@ class SudokuGenerator:
         Returns:
             Tuple of (puzzle, guess_count, difficulty_level).
         """
-        # Generate a perfect Sudoku
         perfect_sudoku = SudokuGenerator.generate_perfect_sudoku()
 
-        # Create a puzzle by removing cells based on difficulty
         puzzle = copy.deepcopy(perfect_sudoku)
 
-        # Define how many cells to remove based on difficulty
         cells_to_remove = {
-            Difficulty.EASY: 40,      # Remove 40 cells for easy
-            Difficulty.MEDIUM: 50,    # Remove 50 cells for medium
-            Difficulty.HARD: 60,      # Remove 60 cells for hard
-            Difficulty.INSANE: 70     # Remove 70 cells for insane
+            Difficulty.EASY: 40,
+            Difficulty.MEDIUM: 50,
+            Difficulty.HARD: 60,
+            Difficulty.INSANE: 70
         }
 
         num_to_remove = cells_to_remove[difficulty]
         cells_indices = list(range(81))
         random.shuffle(cells_indices)
 
-        # Remove cells one by one
         for i in range(num_to_remove):
             if i < len(cells_indices):
                 puzzle[cells_indices[i]].reset()
@@ -386,7 +362,7 @@ class SudokuGenerator:
         if solution is None:
             # If unsolvable, return a simpler puzzle
             puzzle = copy.deepcopy(perfect_sudoku)
-            for i in range(30):  # Remove only 30 cells
+            for i in range(30):
                 if i < len(cells_indices):
                     puzzle[cells_indices[i]].reset()
             solution, guesses, actual_difficulty = SudokuGenerator.solve_sudoku(
@@ -400,7 +376,6 @@ def main():
     print("Python Sudoku Generator and Solver")
     print("=" * 40)
 
-    # Generate a medium difficulty puzzle
     generator = SudokuGenerator()
     puzzle, guesses, difficulty = generator.generate_puzzle_with_difficulty(
         Difficulty.MEDIUM)

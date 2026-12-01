@@ -78,13 +78,11 @@ class TestCell:
         """Test removing possible answers from a cell."""
         cell = Cell((1, 1, 1))
 
-        # Remove a number
         cell.remove(5)
         assert 5 not in cell.possible_answers
         assert len(cell.possible_answers) == 8
         assert not cell.solved
 
-        # Remove more numbers until only one left
         for num in [1, 2, 3, 4, 6, 7, 8]:
             cell.remove(num)
 
@@ -156,12 +154,10 @@ class TestSudokuGenerator:
 
         assert len(sudoku) == 81
 
-        # Check that all cells are in correct positions
         for i, cell in enumerate(sudoku):
             row = i // 9 + 1
             col = i % 9 + 1
 
-            # Calculate expected box
             if row in [1, 2, 3]:
                 base_box = 1
             elif row in [4, 5, 6]:
@@ -187,7 +183,6 @@ class TestSudokuGenerator:
 
         assert len(sudoku) == 81
 
-        # All cells should be solved
         for cell in sudoku:
             assert cell.solved
             assert cell.get_answer() in range(1, 10)
@@ -234,7 +229,6 @@ class TestSudokuGenerator:
         assert len(sudoku) == 81
         assert SudokuGenerator.is_valid_sudoku(sudoku)
 
-        # All cells should be solved
         for cell in sudoku:
             assert cell.solved
             assert cell.get_answer() in range(1, 10)
@@ -302,23 +296,18 @@ class TestIntegration:
         """Test the complete workflow from generation to solving."""
         generator = SudokuGenerator()
 
-        # Generate a puzzle
         puzzle, guesses, difficulty = generator.generate_puzzle_with_difficulty(
             Difficulty.MEDIUM)
 
-        # Verify puzzle properties
         assert len(puzzle) == 81
         assert difficulty in ["Easy", "Medium", "Hard", "Insane"]
 
-        # Count empty cells
         empty_cells = sum(1 for cell in puzzle if not cell.solved)
         assert empty_cells > 0  # Should have some empty cells
 
-        # Solve the puzzle
         solution, solve_guesses, solve_difficulty = generator.solve_sudoku(
             puzzle)
 
-        # Verify solution
         assert solution is not None
         assert generator.is_valid_sudoku(solution)
         assert solve_difficulty in ["Easy", "Medium", "Hard", "Insane"]
@@ -355,14 +344,12 @@ class TestIntegration:
         """Test that generated puzzles are unique."""
         generator = SudokuGenerator()
 
-        # Generate multiple puzzles
         puzzles = []
         for _ in range(5):
             puzzle, _, _ = generator.generate_puzzle_with_difficulty(
                 Difficulty.EASY)
             puzzles.append(puzzle)
 
-        # Convert to comparable format
         puzzle_strings = []
         for puzzle in puzzles:
             puzzle_str = "".join(str(cell.get_answer()) for cell in puzzle)
